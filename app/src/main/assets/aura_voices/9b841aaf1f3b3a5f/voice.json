@@ -1,0 +1,13 @@
+{
+ "type": "fasih-phonon-voice",
+ "format": 1,
+ "id": "9b841aaf1f3b3a5f",
+ "engine": "Phonon",
+ "name": "أحمد",
+ "gender": "male",
+ "languages": [
+  "ar"
+ ],
+ "levels": {},
+ "formerNames": []
+}

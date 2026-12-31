@@ -1,0 +1,219 @@
+plugins {
+    id 'com.android.application'
+}
+
+def withSmile = project.hasProperty('withSmile')
+
+// Release signing is read from keystore.properties (not committed):
+//   storeFile=/path/to/fasih_release.keystore
+//   storePassword=...
+//   keyAlias=fasih
+//   keyPassword=...
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'org.pbt.fasih'
+    compileSdk rootProject.ext.fasihCompileSdk
+
+    defaultConfig {
+        applicationId 'com.auratts.app'
+        minSdk rootProject.ext.fasihMinSdk
+        targetSdk rootProject.ext.fasihTargetSdk
+        versionCode 2
+        buildConfigField "boolean", "WITH_SMILE", "${withSmile}"
+        // The review queue the app sends a new voice to; empty in builds without one.
+        buildConfigField "String", "REVIEW_BOT_TOKEN", "\"${project.findProperty('reviewBotToken') ?: ''}\""
+        buildConfigField "String", "REVIEW_CHAT_ID", "\"${project.findProperty('reviewChatId') ?: ''}\""
+        versionName '1.0'
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // The personal build carries openSMILE (audEERING Research Licence, personal use only).
+    if (withSmile) {
+        externalNativeBuild {
+            cmake {
+                path 'src/main/cpp/CMakeLists.txt'
+                version '3.22.1'
+            }
+        }
+        sourceSets.main.jniLibs.srcDirs += 'src/smile/jniLibs'
+    }
+
+    // Where updates come from (StoreUpdates in src/github): the APK in the repository's releases,
+    // which the app downloads and installs.
+    flavorDimensions 'store'
+    productFlavors {
+        github {
+            dimension 'store'
+            isDefault true
+        }
+    }
+
+    bundle {
+        language {
+            // The interface language is chosen inside the app, so every translation must be installed.
+            enableSplit = false
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreProps['storeFile']) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (keystoreProps['storeFile']) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+        jniLibs {
+            // The native libraries are prebuilt (see native/ for their sources)
+            // and stored uncompressed-extractable as in previous releases.
+            useLegacyPackaging true
+        }
+    }
+
+    androidResources {
+        // Already compressed: stored as they are, so reading them does not inflate twice, and the voice samples
+        // (mp3) can be played straight from the APK.
+        noCompress += ['fz', 'mp3']
+        // Only the app's own interface languages: the libraries' translations into other languages are never
+        // shown and only made resources.arsc (stored uncompressed) larger.
+        localeFilters += ['en', 'ar']
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    // The versions the libraries below are resolved with.
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+    implementation 'androidx.preference:preference:1.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+
+    implementation 'com.google.android.material:material:1.12.0'
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.3'
+
+    // Unpacks the data files that the build packs (see packedAssets below).
+    implementation files('libs/xz-1.10.jar')
+
+    // TarsosDSP (GPL-3.0): a second pitch reading, used only to check ours.
+    implementation files('libs/tarsos.jar')
+
+    // Cadence Pulse 7.2 by GFF: its Java interface; the native library (libcadence_pulse.so) is in jniLibs.
+    implementation files('libs/cadence-pulse-7.2.0.jar')
+
+}
+
+// Development helper: copies the runtime dependency jars to build/deps so the
+// JVM differential tests can load the app classes outside Android.
+tasks.register('copyRuntimeJars', Copy) {
+    from(configurations.githubReleaseRuntimeClasspath.incoming.artifactView {
+        attributes { attribute(Attribute.of('artifactType', String), 'android-classes-jar') }
+    }.files)
+    into layout.buildDirectory.dir('deps')
+}
+
+// The largest bundled data files are packed (AssetPacker in buildSrc, which also checks that each comes out as it was);
+// AssetExtractor writes them out under their own name on first start, on several threads.
+def packedAssets = [
+        'data/languages/English/cmulex.fst',
+        'data/languages/English/cmulex.lts',
+        'data/voices/English/BDL/24000/voice.data',
+]
+
+tasks.matching { it.name ==~ /merge\w+Assets/ && it.hasProperty('outputDir') }.configureEach { task ->
+    task.doLast {
+        File out = task.outputDir.get().asFile
+        packedAssets.each { rel ->
+            File src = new File(out, rel)
+            if (src.isFile()) {
+                org.pbt.fasih.AssetPacker.pack(src, new File(out, rel + '.fz'))
+                if (!src.delete()) {
+                    throw new GradleException("Cannot remove ${src} after packing it")
+                }
+            }
+        }
+    }
+}
+
+// Release APKs are recompressed with Zopfli (zipalign -z): the same zip format and the same
+// content, about 1 MB smaller. The APK is then signed again with the release key and the same
+// schemes as the build (v1 + v2).
+def buildToolsDir = {
+    File dir = new File(android.sdkDirectory, "build-tools/${android.buildToolsVersion}")
+    if (!new File(dir, 'zipalign').exists()) {
+        dir = new File(android.sdkDirectory, 'build-tools').listFiles()
+                .findAll { new File(it, 'zipalign').exists() && new File(it, 'apksigner').exists() }
+                .max { a, b -> a.name <=> b.name }
+    }
+    return dir
+}
+
+tasks.matching { it.name ==~ /package\w+Release/ && it.hasProperty('outputDirectory') }.configureEach { task ->
+    task.doLast {
+        if (!keystoreProps['storeFile'] || project.hasProperty('fast')) {     // -Pfast: a trial build, without the 3 minutes of Zopfli
+            return
+        }
+        File tools = buildToolsDir()
+        task.outputDirectory.get().asFile.listFiles().findAll { it.name.endsWith('.apk') }.each { File apk ->
+            File tmp = new File(apk.parentFile, apk.name + '.zopfli')
+            providers.exec {
+                commandLine new File(tools, 'zipalign').path, '-f', '-z', '-P', '16', '4', apk.path, tmp.path
+            }.result.get().assertNormalExitValue()
+            providers.exec {
+                commandLine new File(tools, 'apksigner').path, 'sign',
+                        '--ks', file(keystoreProps['storeFile']).path,
+                        '--ks-pass', "pass:${keystoreProps['storePassword']}",
+                        '--ks-key-alias', keystoreProps['keyAlias'],
+                        '--key-pass', "pass:${keystoreProps['keyPassword']}",
+                        '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true',
+                        '--v3-signing-enabled', 'false', '--v4-signing-enabled', 'false',
+                        tmp.path
+            }.result.get().assertNormalExitValue()
+            if (!apk.delete() || !tmp.renameTo(apk)) {
+                throw new GradleException("Cannot replace ${apk}")
+            }
+        }
+    }
+}

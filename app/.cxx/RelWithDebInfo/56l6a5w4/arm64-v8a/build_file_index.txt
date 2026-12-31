@@ -1,0 +1,1 @@
+/tmp/aura/app/src/main/cpp/CMakeLists.txt

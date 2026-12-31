@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_set_default_engine" android:title="@string/aura_menu_default_engine" android:contentDescription="@string/aura_menu_default_engine" app:showAsAction="never" />
+    <item android:id="@+id/action_general_settings" android:title="@string/aura_menu_general" android:contentDescription="@string/aura_menu_general" app:showAsAction="never" />
+    <item android:id="@+id/action_auto_language" android:title="@string/aura_menu_auto_language" android:contentDescription="@string/aura_menu_auto_language" app:showAsAction="never" />
+    <item android:id="@+id/action_voice_settings" android:title="@string/aura_menu_voice_settings" android:contentDescription="@string/aura_menu_voice_settings" app:showAsAction="never" />
+    <item android:id="@+id/action_voice_customization" android:title="@string/aura_menu_voice_customization" android:contentDescription="@string/aura_menu_voice_customization" app:showAsAction="never" />
+    <item android:id="@+id/action_download_voices" android:title="@string/aura_menu_download_voices" android:contentDescription="@string/aura_menu_download_voices" app:showAsAction="never" />
+    <item android:id="@+id/action_privacy_policy" android:title="@string/aura_menu_privacy" android:contentDescription="@string/aura_menu_privacy" app:showAsAction="never" />
+    <item android:id="@+id/action_terms_of_use" android:title="@string/aura_menu_terms" android:contentDescription="@string/aura_menu_terms" app:showAsAction="never" />
+    <item android:id="@+id/action_about" android:title="@string/aura_menu_about" android:contentDescription="@string/aura_menu_about" app:showAsAction="never" />
+    <item android:id="@+id/action_contact_us" android:title="@string/aura_menu_contact" android:contentDescription="@string/aura_menu_contact" app:showAsAction="never" />
+    <item android:id="@+id/action_check_updates" android:title="@string/aura_menu_updates" android:contentDescription="@string/aura_menu_updates" app:showAsAction="never" />
+</menu>

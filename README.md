@@ -1,3 +1,381 @@
 # Aura TTS for Android
 
-Modified version of Fasih for Android, GNU GPL v3.
+**This is a modified version of Fasih for Android.** Aura TTS is built from the source of
+[Fasih for Android](https://github.com/PlanetBlindTech/Fasih-Android) (version 1.2, 2026-12-27),
+which is free software under the GNU General Public License version 3.
+
+What this version changes (2026-12-31):
+
+- A new name and identity: **Aura TTS**, package `com.auratts.app`, new launcher icons.
+- The whole interface rewritten in Arabic and English under the Aura name; the texts about Fasih,
+  Planet Blind Tech and the original project were replaced, except in **About > Licenses and credits**,
+  which keeps the attribution the license requires.
+- A one-time setup screen that downloads the Arabic neural voice engine.
+- Aura voices bundled with the app (see `app/src/main/assets/aura_voices/`).
+- The update checker points at this repository instead of the original one.
+
+The app is distributed under the GNU General Public License version 3, like the work it comes from.
+Its complete source code is this repository. The original project's copyright notices are kept in
+`LICENSE` and `NOTICE.md`, and the credits are shown in the app under About.
+
+Original project: Fasih for Android by Planet Blind Tech Team (github.com/PlanetBlindTech/Fasih-Android),
+built on Fasih by Riad Assoum (github.com/riadassoum/Fasih) and the RHVoice engine by Olga Yakovleva
+and contributors.
+
+---
+
+# Fasih for Android
+
+Fasih is a text-to-speech engine for Android, built on the open-source [RHVoice](https://github.com/RHVoice/RHVoice) engine. It runs the voices of Riad Assoum's [Fasih](https://github.com/riadassoum/Fasih) project, and we, the [Planet Blind Tech](https://github.com/PlanetBlindTech) team, develop it. It grew out of our earlier app, [RHVoice Arabic](https://github.com/PlanetBlindTech/rhvoice-arabic): we kept what that app offered, added support for the Fasih voices in both their qualities, Compact and Premium, and for neural voices, and added many new features.
+
+Fasih works as a system engine, so any app that uses Android's text-to-speech service can speak with it: screen readers, reading apps, automatic language-switching apps and others. It diacritizes Arabic text automatically before reading it, and reads text in other languages with a secondary voice of that language, within the same sentence.
+
+All speech is produced on the phone. The internet is used only to download voices and app updates.
+
+**User guide:** [Arabic](docs/ar/README.md) · [English](docs/en/README.md) · [Video tutorial on YouTube](https://youtu.be/DQAPEc34_gU) (in Arabic)
+
+**Changelog:** [CHANGELOG.md](CHANGELOG.md)
+
+---
+
+## Download
+
+- Requires Android 5.0 or later on an ARM phone (32-bit or 64-bit).
+- Get Fasih from [Google Play](https://play.google.com/store/apps/details?id=org.pbt.fasih), or download the latest APK from the [Releases page](https://github.com/PlanetBlindTech/Fasih-Android/releases). See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+- The app comes with an Arabic voice, Zayd (Compact), and an English voice, BDL. All other voices can be downloaded from **Manage voices** inside the app.
+
+---
+
+## What's new in 1.2
+
+- **Neural voices** with natural and smooth speech, working without internet: Khaled, Linda, and the **Mixer TTS**, **Phonon** and **Tiny Voca** packages, in 28 languages, with the Saudi, Levantine and Egyptian dialects among them.
+- **Clearer and steadier speech:** much less crackling and fewer breaks, smoother Premium voices, a steady volume, and a top speed of five times the normal one.
+- **Voice customization:** a preferred voice for numbers, emojis, symbols and punctuation, and for letters such as Cyrillic, Korean and Chinese.
+- **Advanced settings** for Premium and neural voices, a **Search** button in the voice list, and **Import data** for any file that Fasih supports.
+- **Your own Phonon voices:** add a voice that you designed or cloned on Gradium's site.
+- More accurate reading of Arabic, numbers, English and French, and many improvements to speed and stability.
+
+The full list is in [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## Voices
+
+**Manage voices** has 445 voices in 46 languages: standard voices, Fasih voices, neural voices and Cadence voices. Fasih also uses neural networks to diacritize Arabic text, and to improve Premium voices through **Voice networks**.
+
+The voices our team trained (Zayd, Aseel, Reem, Aisha, Hamza, Amer, Adam, Amy and Yves) are described in [Voices trained by Planet Blind Tech](docs/en/voices.md) (also [in Arabic](docs/ar/voices.md)).
+
+### 1. Standard RHVoice voices
+
+Statistical voices built with the standard RHVoice architecture. They are small and very fast.
+
+- **Arabic:** Zayd (Compact), our voice, included in the app.
+- **Other languages:** 72 voices in 24 languages from the official RHVoice project, such as BDL and SLT in English, plus the English voice Jenny (see [Voices from other sources](#voices-from-other-sources)). Any of them can be used as the secondary voice.
+
+### 2. Fasih voices
+
+Voices built with Riad Assoum's Fasih architecture, in two qualities: 55 Arabic voices (five of them bilingual), eight English voices and seven French voices.
+
+#### Compact
+
+Voices trained with the Fasih architecture, Riad Assoum's modified version of RHVoice: statistical models voiced by the [WORLD](https://github.com/mmorise/World) vocoder, for a clearer sound. They are still small (about 5 to 45 MB for the Arabic voices, and about 96 MB for the French voice Elise) and fast.
+
+- **Arabic (34 voices):** Aisha, Amani, Amer, Amjad, Aseel, Bassel, Faris, Hadi, Hamza, Haytham, Huda, Jameel, Jameela, Jamal, Jana, Karim, Khaled, Lamees, Leen, Murad, Nabil, Nour, Rana, Rawan, Reem, Riad, Rima, Saleh, Sami, Samar, Shahrazad and Tameem, plus the bilingual voices Bassam and Ahmed.
+- **English:** Evan, Adam, Amy and Arthur.
+- **French:** Elise, Nadine and Yves.
+
+#### Premium
+
+Unit-selection voices. Instead of being generated by a model, speech is assembled from pieces of the source recordings themselves, chosen and joined unit by unit. They sound closest to the original speaker, at the cost of a larger download (about 82 to 388 MB).
+
+- **Arabic (21 voices):** Amani, Amer, Aseel, Hamza, Haytham, Jamal, Jameel, Jameela, Jana, Khaled, Leen, Murad, Rawan, Reem, Saleh, Samar, Tameem and Zayd, plus the bilingual voices Bassam, Ahmed and Riad.
+- **English:** Adam, Amy, Arthur, and Linda (see [Voices from other sources](#voices-from-other-sources)).
+- **French:** Elise, Gilles, Nadine and Yves.
+
+#### Bilingual voices
+
+Bassam and Ahmed (in both qualities) and Riad (Premium) read Arabic and English themselves, so they need no secondary voice. While the main voice is bilingual, the secondary voice and its settings are hidden. The language data the voice needs is downloaded with it.
+
+### 3. Neural voices
+
+Voices whose speech is generated by a neural network that runs on the phone itself, with natural and smooth speech: 295 voices in 28 languages. They may be slow on some weaker devices.
+
+- **Khaled** in Arabic, by Riad Assoum, and **Linda** in English, by nipponjo.
+- **Mixer TTS**, by nipponjo: a package of four Arabic voices, Nawwar, Qais, Ruqayya and Zaynab.
+- **Phonon**, by Gradium: 15 packages, one for each language, including an Arabic one with six voices. Their speech is close to human speech, and they are larger than the other packages (about 111 to 126 MB). They are for non-commercial use, except the English one. You can also add your own Phonon voices, designed or cloned on Gradium's site.
+- **Tiny Voca**, on the architecture by n4ze3m: 124 small and fast voices, in packages. The 25 Arabic ones include Standard Arabic, multi-style, narrator and bilingual voices, and the Saudi, Levantine and Egyptian dialects.
+
+### Cadence voice packages
+
+Optional packages by the Jumping Fridge team, compressed and light enough for the weakest phones, without focusing on quality: an Arabic package with Tariq and Layla, and an English one with Daniel and Claire. Each package is one row in the voice list. Once downloaded, its voices appear under the Cadence quality and work with the other Fasih voices.
+
+### Voice networks
+
+For Premium voices, a neural network trains on the characteristics of the voice from its recordings, to improve how its segments are joined, so the reading comes closer to the original speaker. Training takes from a few minutes to half an hour the first time, and can continue in the background. The network is then stored with the voice (about 25 MB) and can be turned on and off at any time.
+
+### Voices from other sources
+
+Voices that were not trained by our team or by Riad Assoum, and are not published by the official RHVoice project:
+
+- **Jenny (English):** a standard RHVoice voice, taken from [its add-on](https://nvda.ru/nvda-rhvoice) in the Russian NVDA add-on store, [nvda.ru](https://nvda.ru). The add-on names its author only as contributors to the RHVoice project.
+- **Linda (Premium, English):** a Premium voice trained by the jff team on [LJ Speech](https://keithito.com/LJ-Speech-Dataset/), a public-domain reading by Linda Johnson for LibriVox. Hosted in [our voices release](https://github.com/PlanetBlindTech/Fasih-Android/releases/tag/voices).
+
+The sources and training of each Arabic voice are described in the [Fasih documentation](https://github.com/riadassoum/Fasih/blob/main/docs/ar/02-voices.md).
+
+---
+
+## Features
+
+### Reading Arabic
+
+Fasih reads what you wrote. It expands numbers, symbols and abbreviations, but never corrects your words: «2 ساعة» is read exactly as written.
+
+- **Automatic diacritization** (on by default). Text is diacritized before it is spoken, and any harakat you typed yourself are kept. Two models are available:
+  - **Rawi** (the default), the [Rawi](https://huggingface.co/TigreGotico/rawi-ensemble) model by [TigreGotico](https://huggingface.co/TigreGotico). Fasih runs it directly with its own native code, based on that of the Fasih add-on for NVDA, without an external library.
+  - **Barq**, our [Barq](https://github.com/PlanetBlindTech/barq) model, faster and lighter.
+  - **Rawi + Barq**, both together, the most accurate.
+
+  If one model cannot run, the other takes its place, and the error report opens so you can send it to us.
+- **Arabic as the Fasih add-on for NVDA reads it:** hamzat al-wasl (ووالله، فبالله), the pausal sukoon at the end of a sentence, ta marbuta without an audible h, tanween, short pauses in long sentences, and joined names such as عبدالله read apart. A question is read with a rising tone.
+- **Numbers, dates, times, currencies and percentages** are read in Arabic.
+  - Decimals are read with «فاصلة»; version numbers such as 2.5.1 keep «نقطة».
+  - Data units such as ك.ب، م.ب، غ.ب and ت.ب are read in full.
+  - Durations such as «3 س 16 د 27 ث» and «03:16:27» are read as hours, minutes and seconds.
+  - Number words from 3 upwards agree in gender with the noun after them: «3 ساعات» is read «ثلاث ساعات».
+  - A number takes the case of its place in the sentence: «دفعت 250» is read «دفعت مئتين وخمسين».
+  - The noun is not repeated after the number: «2 رسالتان» and «1 رسالة واحدة».
+  - Arithmetic, dates in their different forms, percentages with % or ٪, temperatures, Roman numerals, currency codes such as USD and SAR, fractions such as ½ and powers such as ² are read correctly.
+- **Lone letters** are read by their names, as when exploring the keyboard, including what screen readers send while typing and deleting («ل، تمّ حذف» is read «لام، تمّ حذف»). The conjunction و before a word, letters next to numbers and dotted abbreviations are left as written.
+- **Phone numbers** can be read digit by digit (the default), in pairs, following the number's own grouping, or as regular numbers. **Time** can be read literally (the default) or naturally.
+- **Pronunciation rules:** Fasih reads with its basic rules. With **Use custom pronunciation rules** on, **Customize pronunciation rules** lets you choose the pause or joining at each punctuation mark and its length, word endings in the middle of a sentence, hamzat al-wasl, and every rule for numbers, dates, symbols and Quranic marks, each with an example. Rules can be exported and imported.
+- **Punctuation** is read at one of four levels:
+  - **None:** no symbol is named, and a mention or hashtag is read as its word.
+  - **Some** (the default): symbols such as # @ & * + = / are named; punctuation only pauses.
+  - **Most:** brackets, quotation marks and dashes are named too.
+  - **All:** sentence punctuation is named as well, and still pauses.
+
+  At every level, URLs, e-mail addresses, phone numbers, and symbols between digits (dates, times, arithmetic) are left to their own readers.
+- **Symbols attached to words** are read in the language of the word: «@ahmed» is read in English, «#رمضان_كريم» in Arabic. Other symbols are read in the language of the text around them.
+- **Emojis** are read by their names (about 4,000), in the device language, when **Read emojis using the TTS engine** is on, which is the default. Your screen reader must pass emojis to the engine for this to work.
+- **Decorated text**, such as names written in fancy Unicode letters, is read as normal text.
+- **A built-in pronunciation dictionary** of about 1,800 entries corrects common words and names.
+
+### Mixed Arabic and other languages
+
+- **Bilingual reading** (on by default). Text is split by script: Arabic goes to the Arabic voice, and Latin text to the secondary voice, in the same sentence and without a pause between them. The secondary voice is BDL by default; any installed voice can be chosen on the app's main screen.
+- **Numbers and units:** a number just before a Latin word goes to the secondary voice with it, as in «5 PM» or «1.4 GB». Other numbers are read in the language of the text around them.
+- **Preferred voices** for numbers, emojis, and symbols and punctuation can be chosen in **Voice customization**.
+- **Other scripts:** text in Cyrillic, Devanagari, Korean, Japanese, Georgian, Greek, Sinhala or Chinese letters is read by an installed voice of its own, beside the secondary voice.
+- **Requests from language-switching apps:** when another app asks for a non-Arabic voice, as automatic language switchers do, that voice reads the whole text with its own processing, and your dictionary still applies.
+
+### Language rules for English, French, Spanish and Brazilian Portuguese
+
+Voices of these languages read correctly what their engines drop, spell out or misread:
+
+- units, currencies, percentages, durations, times and dates;
+- ordinals, decimals and large numbers, and in English ordinals such as 21st and short day and month names such as Mon, 5 Jan;
+- titles and common abbreviations, such as Dr., Mr., Sr., M., Mme and etc.;
+- arithmetic signs;
+- in French, words linked as French speakers do, such as les amis.
+
+For example, «1,4 GB» in a Portuguese sentence is read «um vírgula quatro gigabytes», and «Dr. Smith» no longer splits the sentence in two.
+
+### Speech and sound
+
+- **Matched loudness:** all voices are matched to the same loudness level.
+- **Fast start and clean peaks:** silence at the start of speech is trimmed, and a limiter lowers the loudest peaks instead of letting them distort.
+- **Double the speech rate**, for those who need speech faster than the speed bar allows.
+- **Long texts** are spoken piece by piece. The next piece is prepared while the current one is spoken, and speech stops immediately when interrupted. The longest piece of a sentence can be set.
+- **Optional sound settings** (all off by default):
+  - volume amplification;
+  - a high-pass filter that makes voices clearer and more consistent with other engines;
+  - 48 kHz output.
+
+### Compatibility with screen readers
+
+- Fasih accepts requests in any language, so screen readers do not reject it whatever the phone's language.
+- Each installed voice is listed once, under its own language.
+- An app that asks Fasih for a particular voice reads with it, without changing the voice of your screen reader or of other apps.
+
+### Voice manager
+
+- Listen to a sample of any voice before downloading it.
+- Search for a voice by its name in Arabic or Latin letters.
+- Filter voices by download state, gender, quality and bilingual voices, all together.
+- Download several voices in the background, with notifications, over several connections at once. Progress is shown as downloaded MB out of the total size, and an interrupted download resumes where it stopped.
+- Each download's checksum is verified, and free storage is checked before installing.
+- Update a voice when a newer version is published, delete voices you do not need, and set any voice as the default directly from its list.
+- Download, export and delete voice packages, each in one row, with a sample of every voice.
+- Import voice packs of every kind, NVDA add-ons included, and export one voice, all voices, or a pack of the voices you choose.
+
+### Pronunciation dictionary
+
+Add a word or phrase as it is written and how it should be said. An entry can replace one word with another, be a regular expression, or keep a text from being spoken.
+
+- **Matching:** an entry matches whole words only, never part of a longer word. Latin entries ignore letter case.
+- **Diacritics in the original:**
+  - Written without diacritics, it matches the word however it is diacritized or stretched with tatweel.
+  - Written with diacritics, it matches only that diacritization.
+- **Diacritics in the replacement:**
+  - A diacritized replacement is spoken exactly as you wrote it.
+  - An undiacritized one is diacritized like the rest of the text.
+
+The dictionary can be searched (without regard to diacritics and hamzas), edited, exported and imported. The **Default dictionary** lets you edit, turn off or restore the built-in entries, without touching your own.
+
+### Tools
+
+- **Diacritize Arabic text:** full diacritization, partial diacritization that keeps your own harakat, case endings only, or sukoon on word endings, for text you type, paste or import from a text or Word file, with copy and share.
+- **Convert text to audio:** any text or file (Word, OpenDocument, EPUB, FB2, web pages, Markdown, RTF and plain text) becomes an MP3, M4A, WAV or Opus file, read with your voices and settings or with independent settings. You choose the pause between sentences and between paragraphs, conversion can continue in the background, and the result page shows the audio clip duration, with play, save and share.
+
+### Backup and restore
+
+Settings, the dictionary, pronunciation rules and voices can be saved in one file and restored on the same phone or another one. **Import data** recognizes any file that Fasih supports and opens it in the right place. **Restore default settings** resets any of them.
+
+### Updates
+
+Updates come from the place you installed the app from:
+
+- **Google Play version:** updated from Google Play.
+- **GitHub version:** updated from inside the app, or by downloading the new version from the [Releases page](https://github.com/PlanetBlindTech/Fasih-Android/releases).
+
+In the GitHub version:
+
+- The app checks for new versions automatically once a day when it is opened. This can be turned off in the general settings.
+- You can also check manually from **Check for updates**.
+- An update can be downloaded and installed from inside the app, or ignored. Its size and SHA-256 checksum are verified before it is installed.
+
+### Error reports
+
+If something goes wrong, the app shows a window that copies the error report and sends it to us in one tap: by email, or to our support account on Telegram, with the message already written. If the error happens while you are in another app, a notification opens that window. Nothing is sent without you pressing send, and each error is shown only once.
+
+### Interface
+
+The interface is available in 26 languages, including Arabic and English.
+
+---
+
+## Settings
+
+- **General Settings:**
+  - Speed, pitch and volume, with an option to let screen readers control speed and pitch, and **Double the speech rate**.
+  - High-pass filter.
+  - Bilingual reading, and options to use separate settings for the secondary voice and independent settings for each voice.
+  - 48 kHz voices, volume amplification, the longest piece of a sentence, automatic update checks, and **Stop battery optimization** for when Fasih suddenly stops speaking.
+  - **Advanced settings**, according to the kind of voice:
+    - **Compact:** **Clarity**, **Breathiness**, **Modulation postfilter**, which makes the voice livelier and less muffled, and **Consonant sound repair**, for the voices that include it, which reduces breathy bursts on letters such as ق ط ش.
+    - **Premium:** **Voice improvements**, **Phrase intonation**, and **Prepare the whole sentence before speaking it**.
+    - **Neural:** noise reduction, the top speed of the model itself, preparing the whole sentence, and for Tiny Voca voices the liveliness of the voice, reading in the dialect and reading English with the same voice.
+- **Secondary Voice Settings:** shown when separate settings are on. The secondary voice gets its own speed, pitch, volume, filter, punctuation level and advanced settings.
+- **Independent settings for each voice:** shown when they are on, one screen for every installed voice.
+- **Voice customization:** the preferred voices for reading numbers, emojis, symbols and punctuation, and the letters of other scripts.
+- **Text Preprocessing and Diacritization Settings:** automatic diacritization and the choice of model, the punctuation level, emoji reading, and **Use custom pronunciation rules**, with **Customize pronunciation rules** under it.
+- **Voice networks.**
+- **Backup and restore.**
+
+---
+
+## Compared with the official RHVoice app
+
+Fasih keeps everything RHVoice offers, and all standard RHVoice voices work in it. On top of that it adds:
+
+- **Arabic:** RHVoice has no Arabic language. Fasih adds Arabic language rules, 51 Arabic voices, five of them bilingual, and automatic diacritization.
+- **Fasih voices** in both their qualities, Compact and Premium, which the standard engine cannot play.
+- **Neural voices:** 295 voices in 28 languages, 36 of them Arabic.
+- **Arabic text processing:** numbers, units, durations, phone numbers, lone letters, punctuation levels, emojis and decorated text.
+- **Language rules** for English, French, Spanish and Brazilian Portuguese.
+- **Mixed text:** Arabic and any installed language read in the same sentence, or by a single bilingual voice, and other scripts by voices of their own.
+- **Tools:** Diacritize Arabic text and Convert text to audio, with backup and restore.
+- **Sound options:** amplification, a high-pass filter, 48 kHz output and per-voice advanced settings.
+- **Screen reader compatibility** whatever the phone's language.
+- **Updates and error reports** from inside the app.
+
+---
+
+## Known limits
+
+- **Diacritization can be wrong**, most often on a single word read without context, for example when moving word by word. Type the harakat yourself, or add the word to the pronunciation dictionary.
+- **Bilingual reading with two separate voices is still experimental.** The bilingual voices, such as Bassam, Ahmed and Riad, read both languages themselves.
+- **Premium voices are large**, and can take a moment to start speaking the first time they are loaded.
+- **Neural voices may be slow on weaker devices**, above all the Phonon packages at high speeds.
+- **Some sound options don't suit every voice:** 48 kHz output may not work with all voices, and volume amplification may reduce quality.
+- **Advanced settings depend on the kind of voice**; the standard RHVoice voices and the Cadence voices have none. Consonant sound repair is only for the voices that include it.
+- **Language rules cover only English, French, Spanish and Brazilian Portuguese.** Voices of other languages read numbers and abbreviations the way their RHVoice or neural voices do.
+
+---
+
+## Building from source
+
+The app is a Gradle project. Building it needs JDK 17 and the Android SDK (API 36).
+
+```bash
+./gradlew assembleDebug
+```
+
+- The native libraries (RHVoice with the Fasih engine changes, the neural voices, Rawi, Barq, the MP3 encoder and the unpacker) are included prebuilt in `app/src/main/jniLibs`, with their sources in `native/`. The Cadence Pulse library is included prebuilt, as published by its authors.
+- To rebuild them (Android NDK 25.1.8937393, for arm64-v8a and armeabi-v7a):
+  - Rawi: `native/rawi/build.sh` writes `libfasih_rawi.so` into `app/src/main/jniLibs`.
+  - MP3 encoder: `native/mp3/build.sh` writes `libfasih_mp3.so` there too.
+  - Unpacker: `native/unpack/build.sh` writes `libfasih_unpack.so` there too.
+  - Neural voices: `native/neural/build_android.sh <ndk> <out>` writes `libfasih_neural.so` for both ABIs into the folder you give it. It also needs Rust with the targets `aarch64-linux-android` and `armv7-linux-androideabi`.
+  - RHVoice with the Fasih engine: the steps in `native/rhvoice-world-unit/.github/workflows/build.yml` build `libRHVoice_jni.so` from RHVoice 1.18.4, the patches in `native/rhvoice-world-unit/patches` (applied in the order listed there) and the Fasih sources beside them.
+  - Barq: `native/barq`, with its own build instructions.
+- Release signing is read from a `keystore.properties` file that is not part of the repository. Without it, `./gradlew assembleRelease` produces an unsigned APK, which you can sign with your own key.
+- An APK signed with a different key cannot be installed as an update over the official app.
+
+---
+
+## Repository contents
+
+- `app/`: the source code of the app.
+- `native/`: the sources of the native libraries.
+- `docs/`: the user guide and the page of the voices our team trained, in Arabic (`docs/ar`) and English (`docs/en`).
+- `catalog/voices.json`: the voice catalog that **Manage voices** reads.
+- `voices/`: voice packages and their samples.
+- `update.json`: information about the latest version, read by the app when it checks for updates.
+- `CHANGELOG.md`: what changed in each version.
+- `CONTRIBUTING.md`: how to contribute to the project.
+- `NOTICE.md`: the notices of the work Fasih builds on.
+
+---
+
+## Contributing
+
+Contributions are welcome in every part of the project: code, translations, pronunciation, voices, documentation and bug reports. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start.
+
+---
+
+## Credits
+
+We sincerely thank everyone who helped bring this project to life, especially:
+
+- **[Riad Assoum](https://github.com/riadassoum)**, developer of the [Fasih](https://github.com/riadassoum/Fasih) project. He made its voices, its Arabic language rules and its engine changes, and released them as open source.
+- **[Olga Yakovleva](https://github.com/Olga-Yakovleva)** and the contributors to [RHVoice](https://github.com/RHVoice/RHVoice), the engine Fasih is built on. Also the English voice BDL, from the CMU ARCTIC database.
+- **[Jarbas](https://github.com/JarbasAl)** of [TigreGotico](https://huggingface.co/TigreGotico), for the Rawi diacritization model and his great interest in Arabic.
+- **The Jumping Fridge team**, for the [Cadence Pulse](https://github.com/notex29/cadence-pulse-android-sdk) engine and its voices, used in Fasih with their permission.
+- **[nipponjo](https://github.com/nipponjo)**, for the Arabic [Mixer TTS](https://github.com/nipponjo/tts_arabic) voices and the neural voice Linda.
+- **[Gradium](https://gradium.ai)**, for the Phonon models and voices, and **[OnjLouis](https://github.com/OnjLouis/phononNVDA)**, for their language packs.
+- **[n4ze3m](https://github.com/n4ze3m/tiny-voca)**, for the Tiny Voca architecture, and the authors of the models built on it.
+- **The eSpeak NG project**, for the text-to-phoneme rules that Linda and the Tiny Voca voices use.
+- **[mush42](https://github.com/mush42)**, for making [mantoq](https://github.com/mush42/mantoq) available. The phoneme set that Zayd's Arabic rules rely on is taken from it.
+- **Masanori Morise**, for the [WORLD](https://github.com/mmorise/World) vocoder that the Fasih Compact voices use.
+- **The LAME project**, for the MP3 encoder that Convert text to audio uses.
+- **The owners of the datasets and voices** the voices were trained on, listed in the [Fasih documentation](https://github.com/riadassoum/Fasih/blob/main/docs/ar/09-credits.md).
+- **Mr. Aseel Bashir**, for allowing us to use his voice to train the Aseel voice.
+- **The app's testers**, for trying it on many phones and Android versions, which helped us solve as many voice and compatibility problems as possible.
+
+---
+
+## License
+
+The app is licensed under the [GNU General Public License, version 3](LICENSE) (GPL-3.0). Third-party components and their licenses are listed in [NOTICE.md](NOTICE.md).
+
+Voices are separate works that the app downloads only when the user chooses to; they are not part of the app. Each voice has its own license, depending on the source of its data. The voices our team trained are licensed under GPL-3.0, except Adam, which is licensed under CC BY-NC 4.0 (non-commercial use only), as stated in [its license file](voices/English/Adam/LICENSE.md), and Amy, Hamza, Amer and Yves, which are for non-commercial use only, as stated in the license files of [Amy](voices/English/Amy/LICENSE.md), [Hamza](voices/Arabic/Hamza/LICENSE.md), [Amer](voices/Arabic/Amer/LICENSE.md) and [Yves](voices/French/Yves/LICENSE.md). The other voices keep the licenses given by their sources, described in the Fasih documentation and on their own pages. The Cadence voices are downloaded from their authors and keep their own terms. The neural voices have the licenses of their authors, listed in [NOTICE.md](NOTICE.md); the Mixer TTS package and the Phonon packages, except the English one, are for non-commercial use only.
+
+---
+
+## Follow us
+
+- [Our YouTube channel](https://youtube.com/@planetblindtech?si=PLR4cp13TihMeBNH)
+- [Our Telegram channel](https://t.me/mohammad_loay222)
+- [Technical support account on Telegram](https://t.me/PlanetBlindTech)
+- [Email](mailto:planetblindtec@gmail.com)

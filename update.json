@@ -1,0 +1,9 @@
+{
+  "versionCode": 2,
+  "versionName": "1.0",
+  "apkUrl": "https://github.com/VKeyboard/aura-tts-android/releases/download/v1.0/aura-tts-1.0-public.apk",
+  "sha256": "0ff53b71c68d895dfdb9d3664deb609487a00713109c3285dc4b4331de5fe0ac",
+  "sizeBytes": 18017189,
+  "changelogAr": "الإصدار الأول من Aura TTS: واجهة عربية كاملة، ثلاثة أصوات مدمجة، إنشاء صوت من وصف أو من عيّنة، تحقق من التحديثات.",
+  "changelogEn": "First release of Aura TTS: full Arabic interface, three bundled voices, voice building from a description or a sample, update checks."
+}

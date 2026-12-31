@@ -1,0 +1,13 @@
+{
+ "type": "fasih-phonon-voice",
+ "format": 1,
+ "id": "22083d98f4a82f5c",
+ "engine": "Phonon",
+ "name": "ليتا",
+ "gender": "female",
+ "languages": [
+  "ar"
+ ],
+ "levels": {},
+ "formerNames": []
+}

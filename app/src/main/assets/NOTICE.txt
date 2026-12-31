@@ -1,0 +1,31 @@
+Aura TTS — NOTICE
+
+Aura TTS is free software, distributed under the GNU General Public License version 3.
+The full text of the license is in the file LICENSE.txt beside this notice.
+
+This app is a modified version of Fasih for Android by Planet Blind Tech Team
+(https://github.com/PlanetBlindTech/Fasih-Android), which is free software under GPL-3.0 and is
+built on:
+  - Fasih by Riad Assoum (https://github.com/riadassoum/Fasih), GPL-3.0
+  - the RHVoice engine by Olga Yakovleva and contributors, LGPL-2.1-or-later / GPL-3.0
+  - the Barq diacritizer by Planet Blind Tech Team
+  - the WORLD vocoder by Masanori Morise, modified BSD license
+  - ONNX Runtime by Microsoft, MIT license
+  - Opus by Xiph.Org Foundation and contributors, BSD license
+  - Sonic by Bill Cox, Apache License 2.0
+  - miniz by Rich Geldreich and contributors, MIT license
+  - AndroidX and Material Components, Apache License 2.0
+
+Modifications made in this version (31 December 2026):
+  - a new name and identity: Aura TTS, package com.auratts.app, new launcher icons;
+  - the whole interface rewritten in Arabic and English under the Aura name;
+  - a one-time setup screen that downloads the Arabic speech engine;
+  - Aura voices bundled with the app;
+  - the update checker points at this project's repository instead of the original one;
+  - the bundled Arabic voice of the original project was removed, and the list of voices shows
+    only the Aura voices.
+
+The complete source code of this modified version is published at:
+https://github.com/VKeyboard/aura-tts-android
+
+Aura TTS comes with ABSOLUTELY NO WARRANTY, to the extent permitted by law.

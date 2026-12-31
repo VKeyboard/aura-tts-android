@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="dictionaries" path="Dictionaries/" />
+    <files-path name="updates" path="updates/" />
+    <files-path name="rules" path="Rules/" />
+    <cache-path name="voicepacks" path="voicepacks/" />
+    <cache-path name="diacritized" path="diacritized/" />
+    <files-path name="converted" path="converted/" />
+</paths>

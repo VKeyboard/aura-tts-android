@@ -1,0 +1,3 @@
+/tmp/aura/app/.cxx/RelWithDebInfo/56l6a5w4/arm64-v8a/CMakeFiles/aura_smile.dir
+/tmp/aura/app/.cxx/RelWithDebInfo/56l6a5w4/arm64-v8a/CMakeFiles/edit_cache.dir
+/tmp/aura/app/.cxx/RelWithDebInfo/56l6a5w4/arm64-v8a/CMakeFiles/rebuild_cache.dir
